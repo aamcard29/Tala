@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Tala 💗</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: linear-gradient(135deg, #ffe1eb, #f9e5f5, #fff1e8);
+
+  font-family: Arial, sans-serif;
+
+  overflow: hidden;
+
+}
+
+.card {
+
+  background: white;
+
+  width: 90%;
+
+  max-width: 390px;
+
+  padding: 40px 20px;
+
+  border-radius: 30px;
+
+  text-align: center;
+
+  box-shadow: 0 15px 40px #d88ca955;
+
+  position: relative;
+
+}
+
+.heart {
+
+  font-size: 55px;
+
+  animation: beat 1s infinite;
+
+}
+
+@keyframes beat {
+
+  50% { transform: scale(1.2); }
+
+}
+
+h1 {
+
+  color: #d45d83;
+
+  font-size: 27px;
+
+  margin: 20px 0;
+
+}
+
+p {
+
+  color: #997080;
+
+  font-size: 16px;
+
+}
+
+.buttons {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 20px;
+
+  margin-top: 35px;
+
+  min-height: 55px;
+
+  position: relative;
+
+}
+
+button {
+
+  border: none;
+
+  padding: 13px 30px;
+
+  border-radius: 30px;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+
+}
+
+#yes {
+
+  background: #e8799b;
+
+  color: white;
+
+}
+
+#yes:hover {
+
+  transform: scale(1.1);
+
+}
+
+#no {
+
+  background: #eee;
+
+  color: #777;
+
+  position: relative;
+
+  z-index: 5;
+
+}
+
+#result {
+
+  display: none;
+
+  margin-top: 25px;
+
+  color: #d45d83;
+
+  font-size: 20px;
+
+  line-height: 1.8;
+
+}
+
+.floating {
+
+  position: fixed;
+
+  bottom: -30px;
+
+  animation: floatUp 4s linear forwards;
+
+  pointer-events: none;
+
+}
+
+@keyframes floatUp {
+
+  to {
+
+    transform: translateY(-110vh) rotate(360deg);
+
+    opacity: 0;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="heart">💗</div>
+
+  <h1>تالا، عندي سؤال...</h1>
+
+  <p>Do you love me? 🥺</p>
+
+  <div class="buttons">
+
+    <button id="yes" onclick="sayYes()">
+
+      YES 💕
+
+    </button>
+
+    <button id="no">
+
+      NO 🙄
+
+    </button>
+
+  </div>
+
+  <div id="result">
+
+    AWWWW! 🥹💗<br>
+
+    I KNEW IT!<br>
+
+    You are stuck with me forever! 🎀
+
+    <br><br>
+
+    LOVE YOUUU! 💋
+
+  </div>
+
+</div>
+
+<script>
+
+const no = document.getElementById("no");
+
+function runAway() {
+
+  const maxX = window.innerWidth - no.offsetWidth - 20;
+
+  const maxY = window.innerHeight - no.offsetHeight - 20;
+
+  no.style.position = "fixed";
+
+  no.style.left = Math.max(10, Math.random() * maxX) + "px";
+
+  no.style.top = Math.max(10, Math.random() * maxY) + "px";
+
+}
+
+// يهرب لما تقرب منه
+
+no.addEventListener("mouseenter", runAway);
+
+// يهرب عند محاولة لمسه بالجوال
+
+no.addEventListener("touchstart", function(e) {
+
+  e.preventDefault();
+
+  runAway();
+
+});
+
+no.addEventListener("click", runAway);
+
+function sayYes() {
+
+  document.getElementById("result").style.display = "block";
+
+  no.style.display = "none";
+
+  document.getElementById("yes").style.display = "none";
+
+  for(let i = 0; i < 40; i++) {
+
+    createHeart();
+
+  }
+
+}
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "floating";
+
+  heart.innerHTML = ["💗","💕","💖","💘","🎀"]
+
+    [Math.floor(Math.random() * 5)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize = (20 + Math.random() * 25) + "px";
+
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+
+}
+
+</script>
+
+</body>
+
+</html>
